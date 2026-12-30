@@ -1,4 +1,3 @@
-// AHB-Lite memory slave (256 words, 32-bit access only)
 module slave_ahbyt #(
     parameter WAIT_STATES = 1
 )(
@@ -20,7 +19,7 @@ module slave_ahbyt #(
     integer    wait_cnt;
 
     assign HREADY = !active || wait_cnt == 0;
-    assign HRESP  = 1'b0;                        // always OKAY
+    assign HRESP  = 1'b0;                        
     assign HRDATA = mem[addr_internal];
 
     always @(posedge HCLK) begin
@@ -28,7 +27,7 @@ module slave_ahbyt #(
             active <= 0;  hwrite_internal <= 0;  addr_internal <= 0;  wait_cnt <= 0;
         end else if (HREADY) begin
             if (active && hwrite_internal) mem[addr_internal] <= HWDATA;
-            active <= HTRANS[1];                 // NONSEQ or SEQ
+            active <= HTRANS[1];                 
             if (HTRANS[1]) begin
                 addr_internal   <= HADDR[9:2];
                 hwrite_internal <= HWRITE;
