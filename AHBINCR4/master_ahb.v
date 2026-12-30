@@ -68,7 +68,7 @@ module master_ahb(
                 rd_valid <= 1;
             end
             case (state)
-                IDLE: if (start) begin           // first address phase
+                IDLE: if (start) begin           
                     HADDR  <= {addr_top[31:2], 2'b00};
                     HWRITE <= write_top;
                     HBURST <= wrap_enb ? 3'b010 : 3'b011;
