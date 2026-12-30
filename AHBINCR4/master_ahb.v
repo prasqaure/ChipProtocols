@@ -76,7 +76,7 @@ module master_ahb(
                     beat   <= 0;
                     state  <= BURST;
                 end
-                BURST: if (HREADY) begin         // address accepted
+                BURST: if (HREADY) begin         
                     dphase <= 1;
                     if (HWRITE) begin
                         HWDATA <= mem[rd_ptr[3:0]];
