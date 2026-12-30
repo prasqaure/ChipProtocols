@@ -45,7 +45,7 @@ module master_ahb(
 
     wire [31:0] next_addr = (HBURST == 3'b010)
                             ? {HADDR[31:4], HADDR[3:2] + 2'd1, 2'b00}
-                            : HADDR + 32'd4;
+                            : HADDR + 32'd4; // Here we are adding one to each box so that we move form 0x30 to 0x34 types 
 
     always @(posedge CLK_MASTER) begin
         if (RESET_MASTER)
