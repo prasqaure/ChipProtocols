@@ -63,9 +63,9 @@ module ahb_tb;
     initial begin
         repeat (3) @(negedge clk);
         reset = 0;
-        write_then_read(32'h10, 0);   // INCR4
-        write_then_read(32'h40, 0);   // INCR4
-        write_then_read(32'h38, 1);   // WRAP4: 38, 3C, 30, 34
+        write_then_read(32'h10, 0);   
+        write_then_read(32'h40, 0);   
+        write_then_read(32'h38, 1);   
         $display("Done, errors = %0d", errors);
         $finish;
     end
