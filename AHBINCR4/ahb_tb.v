@@ -17,7 +17,7 @@ module ahb_tb;
 
     always #5 clk = ~clk;
 
-    // print every accepted address phase
+    
     always @(posedge clk)
         if (!reset && dut.HREADY && dut.HTRANS[1])
             $display("%s %s HADDR=%h HBURST=%b",
