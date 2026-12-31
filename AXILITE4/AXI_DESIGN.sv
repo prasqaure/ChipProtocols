@@ -1,4 +1,3 @@
-
 module ram_design #(parameter data_width = 32,
                     parameter addr_width = 4,
                     parameter depth      = 16)(
